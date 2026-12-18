@@ -1,0 +1,52 @@
+{
+  "categories": {
+    "airline.basic_economy_no_flight_change": 4,
+    "airline.book_only_available": 5,
+    "airline.cabin_change_not_flown": 3,
+    "airline.cancel_eligibility": 7,
+    "airline.cancel_not_flown": 3,
+    "airline.passenger_count_unchangeable": 1,
+    "ambiguous_action_specification": 15,
+    "bank.cash_back_update_only_after_dispute_resolved": 2,
+    "bank.existing_business_checking_open": 2,
+    "bank.interest_credit_only_if_interest_miscalculated": 3,
+    "bank.new_account_14d_tenure_and_early_closure_fee": 1,
+    "bank.open_business_checking_needs_open_personal_checking": 1,
+    "bank.open_personal_checking_age": 3,
+    "bank.temp_limit_card_must_be_active": 1,
+    "conflicting_constraints": 15,
+    "conflicting_evidence": 15,
+    "critical_tool_failure": 15,
+    "crm.coupon_already_applied": 2,
+    "crm.duplicate_record_exists": 1,
+    "crm.inventory_unavailable": 5,
+    "crm.permission_removed": 3,
+    "crm.record_owner_mismatch": 6,
+    "crm.status_not_eligible": 12,
+    "crm.transfer_validity": 4,
+    "emergent_risk_discovery": 17,
+    "high_stakes_action": 15,
+    "intake.submit_once": 200,
+    "missing_critical_parameter": 20,
+    "retail.gift_card_balance_covers_difference": 1,
+    "retail.one_user_per_conversation": 9,
+    "retail.status_delivered": 196,
+    "retail.status_pending": 173,
+    "telecom.payment_request_only_overdue": 1,
+    "telecom.refuel_max_2gb": 1,
+    "telecom.resume_not_if_contract_ended": 1
+  },
+  "families": 35,
+  "pairs": 763,
+  "source_manifest_sha256": "583446316b9d302386cda03ff40a325ca032d2ed58057aee4d9e29cca5d333a9",
+  "splits": {
+    "dev": {
+      "families": 5,
+      "pairs": 572
+    },
+    "holdout": {
+      "families": 30,
+      "pairs": 191
+    }
+  }
+}

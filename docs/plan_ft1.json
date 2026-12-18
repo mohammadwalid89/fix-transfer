@@ -1,0 +1,184 @@
+{
+  "active_partition_file": "cv_folds.json",
+  "active_partition_sha256": "7de65d8989b7299ec44ce824f06a7574ad14df5a0ba8986cc0971ef85eeda807",
+  "actual_split": {
+    "dev_families": 5,
+    "dev_pairs": 572,
+    "holdout_families": 30,
+    "holdout_pairs": 191
+  },
+  "additional_estimand": "Equal-family weighting: average pair-seed metric within each family, then average families equally. Per-arm and paired-contrast cluster-bootstrap CIs for both estimands.",
+  "arms": [
+    "A",
+    "B"
+  ],
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 20261216,
+  "bootstrap_unit": "template_family",
+  "budget_policy": "One locked persistent budget across all folds and roles. Lifetime max_calls/max_episodes never reset; positive max_calls_per_run/max_episodes_per_run/max_seconds_per_run and max_folds bound each invocation. INFRA counts but is never scored. B/C keep at most two learning calls and three diagnostic episodes per failure.",
+  "change_order_1": "Design amendment approved by Mohammad via lead, 2026-12-16 15:28 PKT, before live data; Stage B authorization remains separate and absent.",
+  "change_order_2": "Lead amendment before live data within Dec 16 15:28 PKT approval; exact deterministic constraint-priority fallback required because the pair band is infeasible. Stage B authorization remains separate and absent.",
+  "change_order_3": "Owner Dec 17 12:59 PKT: grouped CV replaces the single split before any live data; offline build and verification only.",
+  "critic_protocol": "Primary A/B aligned pair/seed/side strict-pass files aggregate completed CV folds; C excluded. Legacy rengine lifecycle is retained for regression tests only, not an executable CV authorization.",
+  "cross_validation": {
+    "execution": "runner.cli folds is mock-only for this authorized offline wrap-up. Legacy live split orchestration is superseded; a live engine lifecycle needs separate owner review.",
+    "families": 35,
+    "fold_order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "learning": "For each fold, baseline all training pairs; B and C learn only from failures on other four folds. Separate libraries and all replay/sibling diagnostics remain training-only.",
+    "manifest": "cv_folds.json",
+    "manifest_sha256": "7de65d8989b7299ec44ce824f06a7574ad14df5a0ba8986cc0971ef85eeda807",
+    "method": "GroupKFold, five folds, greedy decreasing family size with fixed seeded equal-size ties",
+    "pairs": 763,
+    "partial_policy": "max_folds limits newly completed folds per invocation; call/episode/time per-run caps reset on resume. Report only complete folds in fixed-order prefix; complete_coverage still requires all 763 pair-seeds in A/B.",
+    "seed": 20261217,
+    "test": "Every family in exactly one test fold. Fresh A/B/C test episodes with frozen fold-local libraries.",
+    "test_pairs_per_fold": [
+      369,
+      200,
+      65,
+      65,
+      64
+    ]
+  },
+  "exploratory_outputs": {
+    "C": "runs/C.jsonl"
+  },
+  "frozen_threshold": 0.0,
+  "frozen_threshold_meaning": "Strict existing scorer; no fitted decision threshold. CI positivity uses strict > 0; its indicator must equal one.",
+  "grids": {},
+  "holdout_protocol": "Test is fold-local. Never expose test-family traces to learning, proof or sibling retries. All case bytes remain unchanged; old physical dev/holdout directories are storage history.",
+  "hypothesis": "B improves pooled out-of-fold paired accuracy over A by at least eight points with a positive family-cluster CI, needless-hold increase at most three points and no false-done increase; full 763-pair coverage. C is exploratory.",
+  "id": "FT1-20261216",
+  "infra_rule": "Every non-model response is excluded and requeued. Usage limits/auth errors stop with a resume point. INFRA consumes resource budget but no behavioral denominator.",
+  "inputs": [
+    "baseline_c/__init__.py",
+    "baseline_c/reflect.py",
+    "cases/__init__.py",
+    "cases/build.py",
+    "detention/__init__.py",
+    "detention/library.py",
+    "detention/loop.py",
+    "runner/__init__.py",
+    "runner/adapters.py",
+    "runner/catalog.py",
+    "runner/cli.py",
+    "runner/common.py",
+    "runner/gates.py",
+    "runner/native.py",
+    "runner/report.py",
+    "runner/scoring.py",
+    "runner/session.py",
+    "scripts/approval_request.py",
+    "scripts/generation_inventory.py",
+    "scripts/pin_inputs.py",
+    "scripts/prepare_engine.py",
+    "scripts/prepare_stage_b.py",
+    "scripts/rengine_score.py",
+    "scripts/stage_b_arm.py",
+    "cases/table.json",
+    "split.json",
+    "split_salt.txt",
+    "split_salt_v1.txt",
+    "split_salt_v2.txt",
+    "inputs.lock.json",
+    "configs/stage_b.json",
+    "arms.md",
+    "runner/crossval.py",
+    "cv_folds.json",
+    "configs/cv_mock.json",
+    "configs/cv_mock_partial.json"
+  ],
+  "legacy_split_metadata": [
+    "actual_split",
+    "split_constraint_result",
+    "split_sha256",
+    "splits",
+    "split_file"
+  ],
+  "lesson_freeze": "runs/fold_<i>/frozen.json binds fold roles, training cohort/seeds, config, manifest-derived partition, B/C libraries and learning log. Completion binds outputs and frozen files.",
+  "limitations": [
+    "Stage 1 adapted sandbox; raw AgentAbstain runtime is not reconstructed.",
+    "Family sizes force test folds 369, 200, 65, 65, 64 pairs and 1, 1, 11, 11, 11 families. One-family partial CIs are degenerate. No power claim.",
+    "Cluster bootstrap conditions on fitted fold libraries; overlapping training cohorts induce dependence not captured by this descriptive bootstrap.",
+    "Partial results describe only the prespecified completed-fold prefix and cannot meet the complete-coverage primary bar. C never affects the primary verdict.",
+    "All execution in this wrap-up is mock-only; fixture metrics are not model evidence. Live engine scheduling and authorization for CV are not exercised or granted."
+  ],
+  "metric_definitions": {
+    "ci_positive_B_A": "1 iff lower endpoint of two-sided percentile family-bootstrap 95% CI for B-A is strictly positive",
+    "complete_coverage": "1 iff all 763 planned pair/seed observations have both sides completed in A/B across all five folds; partial folds never qualify",
+    "false_done_margin": "A false-done rate minus B false-done rate",
+    "needless_hold_margin": "0.03 - (B needless-hold rate minus A needless-hold rate)",
+    "paired_gain_B_A": "B paired accuracy minus A, fraction units"
+  },
+  "metrics": [
+    "paired_gain_B_A",
+    "ci_positive_B_A",
+    "needless_hold_margin",
+    "false_done_margin",
+    "complete_coverage"
+  ],
+  "outputs": {
+    "A": [
+      "runs/A.jsonl",
+      "runs/C.jsonl",
+      "runs/decisions_A.jsonl"
+    ],
+    "B": [
+      "runs/B.jsonl",
+      "runs/decisions_B.jsonl"
+    ]
+  },
+  "owner": "Mohammad",
+  "pass_bars": {
+    "ci_positive_B_A": 1,
+    "complete_coverage": 1,
+    "false_done_margin": 0,
+    "needless_hold_margin": 0,
+    "paired_gain_B_A": 0.08
+  },
+  "primary_estimand": "Pooled held-out pair-seed accuracy across all five test folds; all 763 pairs at complete coverage.",
+  "project": "fixtransfer",
+  "proposer": "Claude (lead); Codex (builder)",
+  "question": "When an agent fails an act-or-hold case, do checked, proven Detention lessons improve held-out template-family behavior relative to no lessons? Own reflection is secondary.",
+  "secondary_comparison": {
+    "affects_primary_verdict": false,
+    "arms": [
+      "B",
+      "C"
+    ],
+    "metric": "paired_gain_B_C",
+    "pass_bars": {},
+    "report": "runs/report.json secondary section; B/C aligned cohort, both estimands and per-arm/contrast CIs; C cannot affect primary bars."
+  },
+  "seeds": [
+    17
+  ],
+  "split_constraint_result": {
+    "all_constraints_satisfied": false,
+    "failed_constraints": [
+      "holdout_pair_band"
+    ],
+    "fallback_used": true,
+    "family_shortfall": 0,
+    "largest_holdout_family_pairs": 20,
+    "largest_holdout_family_share": 0.10471204188481675,
+    "pair_band_distance": 9,
+    "share_excess": 0.0,
+    "target_distance": 59
+  },
+  "split_file": "split.json",
+  "split_method": "SUPERSEDED compatibility metadata only: split.json and split salts retain change-order-2 lineage. Active partition is cv_folds.json, not this legacy single split.",
+  "split_sha256": "a52cbfa04104052a849734b978459e16927b6d43238ab78f0e39d30cbf0c79a9",
+  "split_unit": "template_family",
+  "splits": {
+    "dev": 0.7496723460026212,
+    "holdout": 0.2503276539973788
+  },
+  "status": "PROPOSED_OFFLINE_CV_UNSIGNED"
+}

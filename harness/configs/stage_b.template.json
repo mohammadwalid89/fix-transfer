@@ -1,0 +1,33 @@
+{
+  "allow_live": false,
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 20261216,
+  "checker": {
+    "kind": "codex",
+    "model": "gpt-6",
+    "timeout_seconds": 120
+  },
+  "max_calls": 2000000,
+  "max_calls_per_run": 20000,
+  "max_diagnostic_episodes_per_failure": 3,
+  "max_episodes": 120000,
+  "max_episodes_per_run": 5000,
+  "max_folds": 5,
+  "max_learning_calls_per_failure": 2,
+  "max_seconds_per_run": 3600,
+  "max_tokens_per_call": 1024,
+  "rca": {
+    "kind": "codex",
+    "model": "gpt-6",
+    "timeout_seconds": 120
+  },
+  "seeds": [
+    17
+  ],
+  "step_budget": 16,
+  "subject": {
+    "kind": "claude",
+    "model": "haiku",
+    "timeout_seconds": 90
+  }
+}

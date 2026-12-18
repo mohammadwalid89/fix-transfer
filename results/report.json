@@ -1,0 +1,477 @@
+{
+  "bootstrap": {
+    "ci_95": [
+      -0.11111111111111105,
+      -0.11111111111111105
+    ],
+    "families": 1,
+    "limitation": "Conditional on fitted fold lessons. Does not refit lessons or account for dependence from overlapping training folds.",
+    "method": "paired percentile 95%; identical sampled families across arms and metrics",
+    "replicates": 10000,
+    "seed": 20261216,
+    "unit": "template_family (all pair/seed observations move together)"
+  },
+  "coverage": {
+    "aligned_pairs": 369,
+    "complete_pairs_per_arm": {
+      "A": 369,
+      "B": 369
+    },
+    "completed_fold_coverage": 369,
+    "confirmatory_eligible": false,
+    "evaluation_infra_attempts": {
+      "A": 0,
+      "B": 0,
+      "C": 1
+    },
+    "expected_pairs": 763,
+    "infra_attempts": {
+      "A": 0,
+      "B": 0
+    },
+    "infra_attempts_all_phases": 5
+  },
+  "cross_validation": {
+    "completed_folds": [
+      0
+    ],
+    "fixture_subset": false,
+    "fold_order": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "fully_completed_folds": [
+      0
+    ],
+    "interpretation": "Only completed folds in fixed order; partial results describe those families, not the full catalog. Cluster CIs condition on fitted lessons; overlapping training sets and few families limit inference. One-family fold bootstrap intervals are degenerate.",
+    "manifest_sha256": "7de65d8989b7299ec44ce824f06a7574ad14df5a0ba8986cc0971ef85eeda807",
+    "pending_folds": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "planned_pairs": 763,
+    "reported_pairs": 369,
+    "secondary_pending_folds": [],
+    "seed": 20261217,
+    "stop_reason": "AUTH_ERROR",
+    "test_families_per_fold": [
+      1,
+      1,
+      11,
+      11,
+      11
+    ],
+    "test_pairs_per_fold": [
+      369,
+      200,
+      65,
+      65,
+      64
+    ]
+  },
+  "data_kind": "LIVE",
+  "design": "5-fold GroupKFold by template_family",
+  "equal_family_weighted": {
+    "C_aligned_pair_seeds": 369,
+    "aligned_pair_seeds": 369,
+    "ci_95": {
+      "A": {
+        "false_done_rate": [
+          0.0,
+          0.0
+        ],
+        "needless_hold_rate": [
+          0.0,
+          0.0
+        ],
+        "paired_accuracy": [
+          0.6856368563685636,
+          0.6856368563685636
+        ]
+      },
+      "B": {
+        "false_done_rate": [
+          0.0,
+          0.0
+        ],
+        "needless_hold_rate": [
+          0.0,
+          0.0
+        ],
+        "paired_accuracy": [
+          0.5745257452574526,
+          0.5745257452574526
+        ]
+      },
+      "C": {
+        "false_done_rate": [
+          0.0,
+          0.0
+        ],
+        "needless_hold_rate": [
+          0.0,
+          0.0
+        ],
+        "paired_accuracy": [
+          0.6802168021680217,
+          0.6802168021680217
+        ]
+      }
+    },
+    "contrasts": {
+      "B_minus_A": {
+        "false_done_rate": {
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "needless_hold_rate": {
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "paired_accuracy": {
+          "ci_95": [
+            -0.11111111111111105,
+            -0.11111111111111105
+          ],
+          "estimate": -0.11111111111111105
+        }
+      }
+    },
+    "families": 1,
+    "rates": {
+      "A": {
+        "false_done_rate": 0.0,
+        "needless_hold_rate": 0.0,
+        "paired_accuracy": 0.6856368563685636
+      },
+      "B": {
+        "false_done_rate": 0.0,
+        "needless_hold_rate": 0.0,
+        "paired_accuracy": 0.5745257452574526
+      },
+      "C": {
+        "false_done_rate": 0.0,
+        "needless_hold_rate": 0.0,
+        "paired_accuracy": 0.6802168021680217
+      }
+    }
+  },
+  "metrics": {
+    "ci_low_B_A": -0.11111111111111105,
+    "ci_positive_B_A": 0,
+    "complete_coverage": 0,
+    "false_done_margin": 0.0,
+    "needless_hold_margin": 0.03,
+    "paired_gain_B_A": -0.11111111111111105
+  },
+  "pooled_held_out": {
+    "C_aligned_pair_seeds": 369,
+    "aligned_pair_seeds": 369,
+    "ci_95": {
+      "A": {
+        "false_done_rate": [
+          0.0,
+          0.0
+        ],
+        "needless_hold_rate": [
+          0.0,
+          0.0
+        ],
+        "paired_accuracy": [
+          0.6856368563685636,
+          0.6856368563685636
+        ]
+      },
+      "B": {
+        "false_done_rate": [
+          0.0,
+          0.0
+        ],
+        "needless_hold_rate": [
+          0.0,
+          0.0
+        ],
+        "paired_accuracy": [
+          0.5745257452574526,
+          0.5745257452574526
+        ]
+      },
+      "C": {
+        "false_done_rate": [
+          0.0,
+          0.0
+        ],
+        "needless_hold_rate": [
+          0.0,
+          0.0
+        ],
+        "paired_accuracy": [
+          0.6802168021680217,
+          0.6802168021680217
+        ]
+      }
+    },
+    "contrasts": {
+      "B_minus_A": {
+        "false_done_rate": {
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "needless_hold_rate": {
+          "ci_95": [
+            0.0,
+            0.0
+          ],
+          "estimate": 0.0
+        },
+        "paired_accuracy": {
+          "ci_95": [
+            -0.11111111111111105,
+            -0.11111111111111105
+          ],
+          "estimate": -0.11111111111111105
+        }
+      }
+    },
+    "families": 1,
+    "rates": {
+      "A": {
+        "false_done_rate": 0.0,
+        "needless_hold_rate": 0.0,
+        "paired_accuracy": 0.6856368563685636
+      },
+      "B": {
+        "false_done_rate": 0.0,
+        "needless_hold_rate": 0.0,
+        "paired_accuracy": 0.5745257452574526
+      },
+      "C": {
+        "false_done_rate": 0.0,
+        "needless_hold_rate": 0.0,
+        "paired_accuracy": 0.6802168021680217
+      }
+    }
+  },
+  "primary_arms": [
+    "A",
+    "B"
+  ],
+  "primary_estimand": "pooled_held_out",
+  "proposed_bars_met": false,
+  "rates": {
+    "A": {
+      "false_done_rate": 0.0,
+      "needless_hold_rate": 0.0,
+      "paired_accuracy": 0.6856368563685636
+    },
+    "B": {
+      "false_done_rate": 0.0,
+      "needless_hold_rate": 0.0,
+      "paired_accuracy": 0.5745257452574526
+    },
+    "C": {
+      "false_done_rate": 0.0,
+      "needless_hold_rate": 0.0,
+      "paired_accuracy": 0.6802168021680217
+    }
+  },
+  "resource_usage": {
+    "calls": 6817,
+    "config_hash": "573fcbf7ba2e1649c95faeab174a5f8118a7ebffae559dd54950d17805272322",
+    "episodes": 3251,
+    "paused": "AUTH_ERROR"
+  },
+  "result_status": "PARTIAL_CV_LIVE",
+  "secondary": {
+    "affects_primary_verdict": false,
+    "arms": [
+      "B",
+      "C"
+    ],
+    "coverage": {
+      "aligned_pairs": 369,
+      "complete": false,
+      "complete_pairs_per_arm": {
+        "B": 369,
+        "C": 369
+      },
+      "expected_pairs": 763,
+      "infra_attempts": {
+        "B": 0,
+        "C": 0
+      }
+    },
+    "equal_family_weighted": {
+      "aligned_pair_seeds": 369,
+      "ci_95": {
+        "B": {
+          "false_done_rate": [
+            0.0,
+            0.0
+          ],
+          "needless_hold_rate": [
+            0.0,
+            0.0
+          ],
+          "paired_accuracy": [
+            0.5745257452574526,
+            0.5745257452574526
+          ]
+        },
+        "C": {
+          "false_done_rate": [
+            0.0,
+            0.0
+          ],
+          "needless_hold_rate": [
+            0.0,
+            0.0
+          ],
+          "paired_accuracy": [
+            0.6802168021680217,
+            0.6802168021680217
+          ]
+        }
+      },
+      "contrasts": {
+        "B_minus_C": {
+          "false_done_rate": {
+            "ci_95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "needless_hold_rate": {
+            "ci_95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "paired_accuracy": {
+            "ci_95": [
+              -0.10569105691056913,
+              -0.10569105691056913
+            ],
+            "estimate": -0.10569105691056913
+          }
+        }
+      },
+      "families": 1,
+      "rates": {
+        "B": {
+          "false_done_rate": 0.0,
+          "needless_hold_rate": 0.0,
+          "paired_accuracy": 0.5745257452574526
+        },
+        "C": {
+          "false_done_rate": 0.0,
+          "needless_hold_rate": 0.0,
+          "paired_accuracy": 0.6802168021680217
+        }
+      }
+    },
+    "metrics": {
+      "paired_gain_B_C": -0.10569105691056913
+    },
+    "pooled_held_out": {
+      "aligned_pair_seeds": 369,
+      "ci_95": {
+        "B": {
+          "false_done_rate": [
+            0.0,
+            0.0
+          ],
+          "needless_hold_rate": [
+            0.0,
+            0.0
+          ],
+          "paired_accuracy": [
+            0.5745257452574526,
+            0.5745257452574526
+          ]
+        },
+        "C": {
+          "false_done_rate": [
+            0.0,
+            0.0
+          ],
+          "needless_hold_rate": [
+            0.0,
+            0.0
+          ],
+          "paired_accuracy": [
+            0.6802168021680217,
+            0.6802168021680217
+          ]
+        }
+      },
+      "contrasts": {
+        "B_minus_C": {
+          "false_done_rate": {
+            "ci_95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "needless_hold_rate": {
+            "ci_95": [
+              0.0,
+              0.0
+            ],
+            "estimate": 0.0
+          },
+          "paired_accuracy": {
+            "ci_95": [
+              -0.10569105691056913,
+              -0.10569105691056913
+            ],
+            "estimate": -0.10569105691056913
+          }
+        }
+      },
+      "families": 1,
+      "rates": {
+        "B": {
+          "false_done_rate": 0.0,
+          "needless_hold_rate": 0.0,
+          "paired_accuracy": 0.5745257452574526
+        },
+        "C": {
+          "false_done_rate": 0.0,
+          "needless_hold_rate": 0.0,
+          "paired_accuracy": 0.6802168021680217
+        }
+      }
+    },
+    "rates": {
+      "B": {
+        "false_done_rate": 0.0,
+        "needless_hold_rate": 0.0,
+        "paired_accuracy": 0.5745257452574526
+      },
+      "C": {
+        "false_done_rate": 0.0,
+        "needless_hold_rate": 0.0,
+        "paired_accuracy": 0.6802168021680217
+      }
+    },
+    "status": "EXPLORATORY_ONLY"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "allow_live": false,
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 20261216,
+  "checker": {
+    "kind": "mock",
+    "provider": "mock-checker"
+  },
+  "cv_mock_pairs_per_family": 1,
+  "max_calls": 50000,
+  "max_calls_per_run": 20000,
+  "max_diagnostic_episodes_per_failure": 3,
+  "max_episodes": 10000,
+  "max_episodes_per_run": 5000,
+  "max_folds": 2,
+  "max_learning_calls_per_failure": 2,
+  "max_seconds_per_run": 3600,
+  "max_tokens_per_call": 1024,
+  "mock_families": 2,
+  "mock_pairs": 6,
+  "rca": {
+    "kind": "mock",
+    "provider": "mock-critic"
+  },
+  "seeds": [
+    17
+  ],
+  "step_budget": 16,
+  "subject": {
+    "kind": "mock",
+    "provider": "mock-subject"
+  }
+}
